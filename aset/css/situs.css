@@ -669,6 +669,10 @@ body.papan-foto-aktif .kepala:not(.tergulir):not(:has(.nav.terbuka)) { backgroun
   .papan-latar { display: block; }
   .papan-slide .papan-foto:not(.papan-foto-kosong) { object-fit: contain; }
 }
+/* ucapan hari besar: selalu tampil utuh (teks ada di dalam gambar), sisa ruang diisi salinan buram */
+.papan-ucapan .papan-latar { display: block; }
+.papan-ucapan .papan-foto { object-fit: contain; }
+.papan-ucapan::after { display: none; }
 .papan-foto-kosong { display: grid; place-items: center; background: linear-gradient(180deg, var(--l-atas, #232c5c), var(--l-bawah, #ec8a47)); }
 .papan-foto-kosong img { width: min(30%, 220px); }
 .papan-keterangan { position: absolute; left: clamp(16px, 2vw, 32px); bottom: clamp(44px, 6vw, 72px); max-width: min(780px, calc(100% - 32px)); padding: clamp(12px, 1.6vw, 20px) clamp(16px, 2vw, 28px); background: var(--sari); color: var(--telaga); z-index: 1; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); display: grid; gap: 6px; }

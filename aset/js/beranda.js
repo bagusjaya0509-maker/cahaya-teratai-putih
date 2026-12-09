@@ -2,6 +2,8 @@ import { $, $$, BASE, MODE } from './inti.js';
 import { daftarKabar, daftarTestimoni } from './publik.js';
 import { utamaKabar, barisKabar, slideKegiatan, slidePengumuman } from './kartu.js';
 import { pasangTestimoniBelah } from './testimoni-belah.js';
+import { hariIni } from './rujukan.js';
+import { UCAPAN } from './ucapan.js';
 
 const wadah = $('[data-kabar-portal]');
 
@@ -112,14 +114,20 @@ if (jalur) {
 // pemilik), berhenti saat difokus papan ketik, dan tidak bergerak sendiri bila gerak dikurangi.
 const papan = $('[data-papan]');
 if (papan) {
+  // Ucapan hari besar yang sedang berlaku tampil paling depan (sesudah sapaan), lalu pengumuman.
+  const kini = hariIni();
+  // ?ucapan=<id> menampilkan ucapan itu di luar tanggalnya, untuk pratinjau pengurus.
+  const uji = new URLSearchParams(location.search).get('ucapan');
+  const ucapan = UCAPAN.filter((u) => u.id === uji || (u.mulai <= kini && kini <= u.selesai));
   daftarKabar({ kategori: 'Pengumuman', batas: 8 })
+    .catch((e) => { console.warn(e); return []; })
     .then((d) => {
       const ada = d.filter((k) => k.judul).sort((a, b) => (b.unggulan ? 1 : 0) - (a.unggulan ? 1 : 0)).slice(0, 6);
-      if (!ada.length) return;
+      if (!ada.length && !ucapan.length) return;
       const jalurP = $('[data-papan-jalur]', papan);
       const titik = $('[data-papan-titik]', papan);
-      const n = ada.length + 1;
-      jalurP.insertAdjacentHTML('beforeend', ada.map((k, i) => slidePengumuman(k, i + 1, n)).join(''));
+      const n = ucapan.length + ada.length + 1;
+      jalurP.insertAdjacentHTML('beforeend', ucapan.map((u, i) => slideUcapan(u, i + 1, n)).join('') + ada.map((k, i) => slidePengumuman(k, ucapan.length + i + 1, n)).join(''));
       titik.innerHTML = Array.from({ length: n }, (_, i) => `<button type="button" aria-label="Tampilkan slide ${i + 1}"></button>`).join('');
       papan.classList.remove('papan-tunggal');
       const slide = () => [...jalurP.children];
@@ -164,4 +172,11 @@ if (papan) {
       mulai();
     })
     .catch((e) => console.warn(e));
+}
+
+// Slide ucapan: gambar lebar di layar mendatar, gambar 4:5 di layar tegak; tampil utuh dengan latar buram.
+function slideUcapan(u, i, n) {
+  const g = (uk) => `${BASE}aset/img/ucapan/${u.id}-${uk}.webp`;
+  const gambar = (kelas, alt) => `<picture><source media="(max-aspect-ratio: 13/10)" srcset="${g('tegak')}"><img class="${kelas}" src="${g('lebar')}" alt="${alt}" decoding="async"${i > 1 ? ' loading="lazy"' : ''}></picture>`;
+  return `<div class="papan-slide papan-ucapan" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${n}: ${u.judul}">${gambar('papan-latar', '')}${gambar('papan-foto', u.judul + ' dari Yayasan Cahaya Teratai Putih')}</div>`;
 }
