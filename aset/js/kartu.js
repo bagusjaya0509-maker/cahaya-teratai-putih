@@ -2,6 +2,7 @@
 import { BASE, esc, ikon, tanggal } from './inti.js';
 import { gambarYoutube, htmlPemutar } from './isi.js';
 import { pasangSubtitle } from './subtitle-video.js';
+import { KABAR_DESAIN } from './ucapan.js';
 
 export const urlKabar = (k) => `${BASE}kabar/${k.id || k.slug}/`;
 
@@ -38,7 +39,11 @@ if (typeof document !== 'undefined') {
   });
 }
 
+const desain = (k) => KABAR_DESAIN.includes(k.id || k.slug);
+const gambarDesain = (k, uk) => `${BASE}aset/img/ucapan/${k.id || k.slug}-${uk}`;
+
 export function sampul(k, kelas = '') {
+  if (desain(k)) return `<div class="sampul ${kelas}"><img src="${gambarDesain(k, 'sampul.jpg')}" alt="" loading="lazy" decoding="async"></div>`;
   if (k.video) {
     const src = esc(k.sampulKecil ? urlSampul(k.sampulKecil) : gambarYoutube(k.video));
     return `<div class="sampul sampul-video ${kelas}"><img class="latar-blur" src="${src}" alt="" aria-hidden="true" loading="lazy"><img class="isi-video" src="${src}" alt="" loading="lazy" decoding="async"><span class="tanda-putar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>`;
@@ -71,6 +76,11 @@ const slideKegiatanBiasa = (k) => `
 
 // Papan pengumuman (billboard) selebar layar di atas beranda: foto penuh + judul di kotak gelap.
 export const slidePengumuman = (k, i, n) => {
+  if (desain(k)) {
+    const pic = (kelas, lazy) => `<picture><source media="(max-aspect-ratio: 13/10)" srcset="${gambarDesain(k, 'tegak.webp')}"><img class="${kelas}" src="${gambarDesain(k, 'lebar.webp')}" alt="" decoding="async"${lazy ? ' loading="lazy"' : ''}></picture>`;
+    return `
+<a class="papan-slide papan-ucapan" href="${urlKabar(k)}" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${n}: ${esc(k.judul)}"${i ? ' tabindex="-1"' : ''}>${pic('papan-latar', true)}${pic('papan-foto', i > 1)}<span class="sr-only">${esc(k.judul)}</span></a>`;
+  }
   const foto = k.sampul || k.sampulKecil;
   const gambar = foto ? urlSampul(foto) : (k.video ? gambarYoutube(k.video) : '');
   return `

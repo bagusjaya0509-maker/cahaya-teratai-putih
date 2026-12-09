@@ -182,3 +182,5 @@ export const UCAPAN = [
   "selesai": "2027-03-12"
  }
 ];
+// Pengumuman yang gambarnya dibuat dengan templat ucapan (papan, kartu, sampul artikel).
+export const KABAR_DESAIN = ["meditasi-outdoor-sembalun-24-november-2026", "undangan-meditasi-bersama-setiap-sabtu-malam"];

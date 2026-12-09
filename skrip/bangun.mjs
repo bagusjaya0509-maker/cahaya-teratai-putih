@@ -297,7 +297,10 @@ let jumlahKabar = 0;
         await fs.writeFile(path.join(dirMedia, `${namaDasar}.${ext}`), Buffer.from(m[2], 'base64'));
         return `${BASE}media/kabar/${slug}/${namaDasar}.${ext}`;
       };
-      const urlSampul = isi.sampul ? await simpanData(isi.sampul, 'sampul') : '';
+      // Pengumuman berdesain templat ucapan: sampul artikel & gambar bagikan memakai aset/img/ucapan/<slug>-sampul.jpg.
+      const sampulDesain = path.join(AKAR, 'aset/img/ucapan', `${slug}-sampul.jpg`);
+      const adaDesain = await fs.access(sampulDesain).then(() => true, () => false);
+      const urlSampul = adaDesain ? `${BASE}aset/img/ucapan/${slug}-sampul.jpg` : isi.sampul ? await simpanData(isi.sampul, 'sampul') : '';
       if (/^[a-z]+$/.test(kabar.sampulKecil || '')) kabar.sampulKecil = `${BASE}aset/img/kegiatan/${kabar.sampulKecil}.webp`;
       const tertunda = [];
       const urlHalaman = `${ASAL}kabar/${slug}/`;
