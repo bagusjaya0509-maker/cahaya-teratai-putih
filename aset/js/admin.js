@@ -292,6 +292,11 @@ const FOLDER_BERKAS = [
     isi: ['Proposal Pembinaan Umat Hindu dan Kesehatan Holistik Berbasis Tri Hita Karana TA 2027 (PDF dan Word), gabungan dua proposal sebelumnya',
       'RAB proposal (Excel)'],
   },
+  {
+    judul: 'Arsip foto kegiatan', id: '1AiZfX-UxcXe0MV0BVFhQSk-mMrOUU8dG', ikon: 'image',
+    isi: ['Meditasi Purnama di Kaki Rinjani, Sembalun (24 November 2026): 59 foto asli resolusi penuh dan 13 tangkapan dari video',
+      'Satu subfolder per kegiatan, diberi tanggal di depan nama supaya urut'],
+  },
 ];
 
 function vBerkas() {
