@@ -39,7 +39,9 @@ if (typeof document !== 'undefined') {
   });
 }
 
-const desain = (k) => KABAR_DESAIN.includes(k.id || k.slug);
+// Pengumuman program pasraman (gambar dari administrasi/ucapan/ekspor-program.py); terpisah dari ucapan.js yang ditulis ulang otomatis.
+const PROGRAM_DESAIN = ['kelas-yoga-pasraman', 'upanisad-adhyatma-meniti-ke-dalam-diri'];
+const desain = (k) => [...KABAR_DESAIN, ...PROGRAM_DESAIN].includes(k.id || k.slug);
 const gambarDesain = (k, uk) => `${BASE}aset/img/ucapan/${k.id || k.slug}-${uk}`;
 
 export function sampul(k, kelas = '') {
