@@ -15,7 +15,8 @@
     "konsultasi": { "telepon": "0817-5703-787", "whatsapp": "628175703787" },
     "email": "yayasan@cahayaterataiputih.org",
     "pusatKegiatan": { "nama": "Taman Wisata Perama Ning Puspa", "alamat": "Jl. Pariwisata No. 1, Dusun Yat Kandel, Desa Suranadi, Kecamatan Narmada, Kabupaten Lombok Barat, Nusa Tenggara Barat", "ket": "Pusat kegiatan luar ruang yayasan, termasuk meditasi bersama setiap bulan purnama.", "peta": "https://www.google.com/maps/search/?api=1&query=Perama+Ning+Puspa+Suranadi+Narmada+Lombok+Barat" },
-    "peta": "https://www.google.com/maps/search/?api=1&query=Jl.+Gora+Gang+Markisa+No.3+Cakranegara+Utara+Mataram"
+    "peta": "https://maps.google.com/?cid=10194969711343988044",
+    "petaSemat": "https://maps.google.com/maps?cid=10194969711343988044&hl=id&z=17&output=embed"
   },
   "sosial": {
     "instagram": "https://www.instagram.com/cahayaterataiputih/",
