@@ -853,10 +853,6 @@ body.papan-foto-aktif .kepala:not(.tergulir):not(:has(.nav.terbuka)) { backgroun
 .kaki-sosial a:hover { background: var(--sari); border-color: var(--sari); }
 .kaki-sosial a:hover .ikon { color: #fff; }
 .kaki-bawah { color: #8fa6a1; }
-.peta-kaki { height: 150px; max-width: 340px; margin: 0 0 16px; border-radius: 10px; overflow: hidden; border: 1px solid rgb(255 255 255 / 0.16); background: rgb(255 255 255 / 0.06); }
-.peta-kaki iframe { display: block; width: 100%; height: 100%; border: 0; }
-/* Halaman Kontak sudah punya peta besar. */
-main:has(.peta) ~ .kaki .peta-kaki { display: none; }
 
 /* ---------- masuk ---------- */
 .masuk-panel { background: linear-gradient(180deg, var(--l-atas), var(--l-tengah) 70%, var(--l-bawah)); color: var(--l-teks); justify-content: flex-end; gap: 12px; }

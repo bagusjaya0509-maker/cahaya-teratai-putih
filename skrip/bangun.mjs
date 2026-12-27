@@ -124,8 +124,7 @@ const emailTautan = `<a href="mailto:${esc(kt.email)}">${ikonH('mail')}${esc(kt.
 // formulir booking saja (aset/js/booking.js), tidak ditampilkan (pemilik, 19 Nov 2026).
 const nomorLain = [];
 const waLainKaki = nomorLain.map(([lbl, n]) => `<li><a href="https://wa.me/${esc(n.whatsapp)}" target="_blank" rel="noopener">${ikonH('whatsapp')}${esc(n.telepon)} <small>(${lbl.toLowerCase()})</small></a></li>`).join('');
-const petaKaki = kt.petaSemat ? `<div class="peta-kaki"><iframe src="${esc(kt.petaSemat)}" title="Peta kecil lokasi Yayasan Cahaya Teratai Putih" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : '';
-const kakiKontak = `<address>${esc(kt.alamat)}</address>${petaKaki}<ul class="kaki-kontak"><li>${waTautan}</li>${waLainKaki}<li>${emailTautan}</li></ul>`;
+const kakiKontak = `<address>${esc(kt.alamat)}</address><ul class="kaki-kontak"><li>${waTautan}</li>${waLainKaki}<li>${emailTautan}</li></ul>`;
 const petaSemat = kt.petaSemat ? `<div class="peta peta-lebar"><iframe src="${esc(kt.petaSemat)}" title="Peta lokasi pasraman dan sekretariat Yayasan Cahaya Teratai Putih" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>` : '';
 const kontakHalaman = `<div class="kontak-daftar">
         ${petaSemat}
